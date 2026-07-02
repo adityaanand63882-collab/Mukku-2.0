@@ -1,316 +1,857 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VOLT — Creative Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --black:#080808;
+  --ink:#111;
+  --dark:#1a1a1a;
+  --charcoal:#2c2c2c;
+  --mid:#555;
+  --muted:#888;
+  --silver:#aaa;
+  --ash:#ccc;
+  --light:#e5e5e5;
+  --off:#f5f5f5;
+  --white:#fff;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Archivo',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;cursor:none;}
 
-<title>Creative Portfolio</title>
+/* CURSOR */
+.cursor{position:fixed;width:12px;height:12px;background:var(--white);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s,width .2s,height .2s,background .2s;mix-blend-mode:difference;}
+.cursor-ring{position:fixed;width:40px;height:40px;border:1px solid rgba(255,255,255,.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .15s ease-out,width .2s,height .2s,border-color .2s;}
+.cursor.big{width:60px;height:60px;}
+.cursor-ring.big{width:80px;height:80px;border-color:rgba(255,255,255,.2);}
 
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/responsive.css">
-<link rel="stylesheet" href="css/animations.css">
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 56px;height:72px;
+  background:rgba(8,8,8,.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.nav-logo{font-family:'Archivo Black',sans-serif;font-size:20px;letter-spacing:.15em;color:var(--white);text-decoration:none;cursor:none;}
+.nav-menu{display:flex;gap:40px;list-style:none;}
+.nav-menu a{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .25s;cursor:none;}
+.nav-menu a:hover{color:var(--white);}
+.nav-pill{
+  font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--black);background:var(--white);border:none;
+  padding:12px 28px;cursor:none;
+  transition:background .2s,transform .15s;
+}
+.nav-pill:hover{background:var(--ash);transform:scale(.97);}
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+/* PAGE SYSTEM */
+.page{display:none;min-height:100vh;padding-top:72px;}
+.page.active{display:block;}
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+/* ── HERO ── */
+.hero{
+  position:relative;min-height:calc(100vh - 72px);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:0 56px;overflow:hidden;background:var(--black);
+}
+.hero-noise{
+  position:absolute;inset:0;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px;
+}
+.hero-lines{position:absolute;inset:0;overflow:hidden;}
+.hero-lines span{
+  position:absolute;display:block;width:1px;height:100%;
+  background:linear-gradient(to bottom,transparent,rgba(255,255,255,.08),transparent);
+  animation:linefall 6s linear infinite;
+}
+.hero-lines span:nth-child(1){left:20%;animation-delay:0s;}
+.hero-lines span:nth-child(2){left:40%;animation-delay:1.5s;}
+.hero-lines span:nth-child(3){left:60%;animation-delay:3s;}
+.hero-lines span:nth-child(4){left:80%;animation-delay:4.5s;}
+@keyframes linefall{0%{transform:translateY(-100%);}100%{transform:translateY(100%);}}
 
-<script src="https://kit.fontawesome.com/6f9b8d7d4d.js" crossorigin="anonymous"></script>
+.hero-tag{
+  font-family:'Space Mono',monospace;font-size:10px;
+  letter-spacing:.25em;text-transform:uppercase;color:var(--muted);
+  display:flex;align-items:center;gap:12px;margin-bottom:32px;
+  opacity:0;animation:fadeup .8s .2s forwards;
+}
+.hero-tag::before{content:'';display:block;width:40px;height:1px;background:var(--charcoal);}
 
+.hero-h1{
+  font-family:'Archivo Black',sans-serif;
+  font-size:clamp(80px,11vw,180px);
+  line-height:.9;letter-spacing:-.02em;
+  color:var(--white);
+  opacity:0;animation:fadeup .8s .4s forwards;
+  position:relative;z-index:1;
+}
+.hero-h1 .stroke{
+  -webkit-text-stroke:1px rgba(255,255,255,.2);
+  color:transparent;
+}
+.hero-h1 .shift{
+  display:inline-block;
+  transform:translateX(6vw);
+}
+
+.hero-footer{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-top:64px;
+  opacity:0;animation:fadeup .8s .7s forwards;
+}
+.hero-desc{max-width:340px;font-size:14px;color:var(--muted);line-height:1.8;font-weight:300;}
+.hero-cta-group{display:flex;flex-direction:column;align-items:flex-end;gap:20px;}
+.hero-scroll{
+  font-family:'Space Mono',monospace;font-size:9px;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--charcoal);
+  display:flex;align-items:center;gap:10px;
+}
+.hero-scroll::after{
+  content:'';display:block;width:48px;height:1px;background:var(--charcoal);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:.3;}50%{opacity:1;}}
+@keyframes fadeup{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+
+/* BIG NUMBER BAND */
+.number-band{
+  display:flex;border-top:1px solid var(--charcoal);border-bottom:1px solid var(--charcoal);
+  background:var(--ink);
+}
+.nb-item{
+  flex:1;padding:48px 40px;border-right:1px solid var(--charcoal);
+  position:relative;overflow:hidden;transition:background .3s;
+}
+.nb-item:hover{background:var(--dark);}
+.nb-item:last-child{border-right:none;}
+.nb-num{
+  font-family:'Archivo Black',sans-serif;
+  font-size:56px;color:var(--white);line-height:1;
+  letter-spacing:-.02em;
+}
+.nb-label{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);margin-top:8px;}
+.nb-item::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:2px;background:var(--white);transform:scaleX(0);transform-origin:left;
+  transition:transform .4s cubic-bezier(.4,0,.2,1);
+}
+.nb-item:hover::after{transform:scaleX(1);}
+
+/* MARQUEE */
+.marquee-wrap{
+  overflow:hidden;border-top:1px solid var(--charcoal);border-bottom:1px solid var(--charcoal);
+  padding:20px 0;background:var(--ink);
+}
+.marquee-track{
+  display:flex;gap:0;white-space:nowrap;
+  animation:marquee 18s linear infinite;
+}
+.marquee-track:hover{animation-play-state:paused;}
+.marquee-item{
+  font-family:'Archivo Black',sans-serif;
+  font-size:13px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--charcoal);padding:0 40px;
+}
+.marquee-dot{color:var(--white);margin-right:40px;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* SECTION DEFAULTS */
+.section{padding:120px 56px;}
+.s-eye{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);margin-bottom:24px;display:flex;align-items:center;gap:14px;}
+.s-eye::before{content:'';display:block;width:28px;height:1px;background:var(--charcoal);}
+.s-h2{font-family:'Archivo Black',sans-serif;font-size:clamp(48px,6vw,96px);line-height:.95;letter-spacing:-.02em;color:var(--white);}
+.s-h2.dark{color:var(--ink);}
+
+/* SERVICES */
+.srv-list{margin-top:80px;}
+.srv-item{
+  display:grid;grid-template-columns:80px 1fr auto;align-items:center;
+  padding:36px 0;border-bottom:1px solid var(--charcoal);
+  cursor:none;transition:padding .3s;position:relative;overflow:hidden;
+}
+.srv-item::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:0;
+  background:var(--dark);transition:width .35s cubic-bezier(.4,0,.2,1);z-index:0;
+}
+.srv-item:hover::before{width:100%;}
+.srv-item:hover{padding-left:24px;}
+.srv-n{font-family:'Space Mono',monospace;font-size:10px;color:var(--charcoal);letter-spacing:.1em;position:relative;z-index:1;}
+.srv-name{font-family:'Archivo Black',sans-serif;font-size:clamp(28px,3vw,48px);color:var(--white);letter-spacing:-.01em;position:relative;z-index:1;}
+.srv-tag{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);position:relative;z-index:1;transition:color .3s;}
+.srv-item:hover .srv-tag{color:var(--silver);}
+
+/* WORK GRID */
+.work-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:auto;
+  gap:3px;
+  margin-top:64px;
+}
+.work-item{
+  position:relative;overflow:hidden;
+  background:var(--dark);cursor:none;
+}
+.work-item.big{grid-column:span 2;height:520px;}
+.work-item.tall{height:480px;}
+.work-item.med{height:360px;}
+
+.work-vis{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .6s cubic-bezier(.4,0,.2,1);
+}
+.work-item:hover .work-vis{transform:scale(1.04);}
+.work-meta{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.9) 0%,transparent 60%);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:40px;
+  transform:translateY(12px);opacity:.6;
+  transition:transform .4s,opacity .4s;
+}
+.work-item:hover .work-meta{transform:translateY(0);opacity:1;}
+.work-cat{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--silver);margin-bottom:10px;}
+.work-title{font-family:'Archivo Black',sans-serif;font-size:clamp(24px,3vw,42px);color:var(--white);letter-spacing:-.01em;line-height:.95;}
+.work-arrow{
+  position:absolute;top:28px;right:28px;
+  width:44px;height:44px;border:1px solid rgba(255,255,255,.2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--white);font-size:18px;
+  opacity:0;transform:translate(8px,-8px);
+  transition:opacity .3s,transform .3s;
+}
+.work-item:hover .work-arrow{opacity:1;transform:translate(0,0);}
+
+/* SVG work visuals */
+.vis-a{background:linear-gradient(135deg,#1a1a1a,#0f0f0f);}
+.vis-b{background:linear-gradient(135deg,#161616,#0a0a0a);}
+.vis-c{background:linear-gradient(135deg,#1e1e1e,#111);}
+.vis-d{background:linear-gradient(135deg,#141414,#0d0d0d);}
+.vis-e{background:linear-gradient(135deg,#181818,#0c0c0c);}
+
+/* ABOUT */
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:80px;border:1px solid var(--charcoal);}
+.about-left{padding:64px;border-right:1px solid var(--charcoal);}
+.about-right{padding:64px;}
+.about-big{
+  font-family:'Archivo Black',sans-serif;
+  font-size:clamp(56px,7vw,110px);line-height:.9;
+  letter-spacing:-.03em;color:var(--white);margin-bottom:40px;
+}
+.about-big .ghost{color:transparent;-webkit-text-stroke:1px var(--charcoal);}
+.about-p{font-size:15px;color:var(--muted);line-height:1.9;font-weight:300;margin-bottom:20px;}
+.about-p strong{color:var(--silver);font-weight:500;}
+.val-row{
+  display:flex;gap:0;border:1px solid var(--charcoal);
+  margin-bottom:3px;
+}
+.val-num{
+  font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.12em;
+  color:var(--charcoal);padding:24px 20px;border-right:1px solid var(--charcoal);
+  display:flex;align-items:center;
+}
+.val-body{padding:24px;}
+.val-name{font-size:14px;font-weight:600;color:var(--white);margin-bottom:4px;}
+.val-desc{font-size:12px;color:var(--mid);font-weight:300;line-height:1.6;}
+
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:40px;}
+.team-card{
+  background:var(--dark);padding:32px;
+  position:relative;overflow:hidden;transition:background .3s;
+}
+.team-card:hover{background:var(--charcoal);}
+.t-initial{
+  font-family:'Archivo Black',sans-serif;font-size:48px;
+  color:var(--charcoal);line-height:1;margin-bottom:20px;
+  transition:color .3s;
+}
+.team-card:hover .t-initial{color:var(--mid);}
+.t-name{font-size:15px;font-weight:600;color:var(--white);}
+.t-role{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-top:4px;}
+
+/* TESTIMONIALS */
+.testi-section{background:var(--off);color:var(--ink);}
+.testi-section .s-eye{color:var(--silver);} 
+.testi-section .s-eye::before{background:var(--ash);}
+.testi-section .s-h2.dark{}
+.testi-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-top:64px;}
+.t-card{
+  background:var(--white);padding:48px 40px;
+  border:1px solid var(--light);
+  position:relative;
+  transition:transform .3s,box-shadow .3s;
+}
+.t-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.08);}
+.t-q{
+  font-family:'Archivo Black',sans-serif;font-size:64px;
+  color:var(--light);line-height:1;margin-bottom:12px;
+}
+.t-text{font-size:14px;color:var(--mid);line-height:1.85;font-weight:300;font-style:italic;margin-bottom:32px;}
+.t-sep{width:32px;height:1px;background:var(--ash);margin-bottom:20px;}
+.t-name{font-size:14px;font-weight:600;color:var(--ink);}
+.t-co{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--silver);margin-top:4px;}
+
+.logo-row{
+  display:flex;align-items:center;
+  margin-top:64px;border:1px solid var(--light);
+}
+.l-item{
+  flex:1;padding:28px;border-right:1px solid var(--light);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Archivo Black',sans-serif;font-size:14px;
+  letter-spacing:.1em;color:var(--ash);
+  transition:color .3s;
+}
+.l-item:hover{color:var(--silver);}
+.l-item:last-child{border-right:none;}
+
+/* PRICING */
+.price-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-top:64px;}
+.p-card{background:var(--dark);padding:56px 48px;position:relative;border:1px solid var(--charcoal);transition:border-color .3s;}
+.p-card:hover{border-color:var(--mid);}
+.p-card.hot{background:var(--white);color:var(--ink);}
+.p-hot-badge{
+  position:absolute;top:0;left:48px;
+  background:var(--ink);color:var(--white);
+  font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.14em;
+  text-transform:uppercase;padding:6px 16px;
+}
+.p-tier{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);margin-bottom:24px;}
+.p-card.hot .p-tier{color:var(--silver);}
+.p-price{font-family:'Archivo Black',sans-serif;font-size:72px;line-height:1;letter-spacing:-.03em;color:var(--white);margin-bottom:6px;}
+.p-card.hot .p-price{color:var(--ink);}
+.p-period{font-size:12px;color:var(--mid);font-weight:300;margin-bottom:36px;}
+.p-card.hot .p-period{color:var(--silver);}
+.p-div{height:1px;background:var(--charcoal);margin-bottom:32px;}
+.p-card.hot .p-div{background:var(--light);}
+.p-feat{display:flex;align-items:flex-start;gap:14px;font-size:13px;color:var(--muted);margin-bottom:16px;font-weight:300;line-height:1.4;}
+.p-card.hot .p-feat{color:var(--mid);}
+.p-ck{width:18px;height:18px;background:var(--charcoal);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;}
+.p-card.hot .p-ck{background:var(--ink);}
+.p-ck::after{content:'✓';font-size:9px;color:var(--white);font-weight:700;}
+.p-btn{
+  display:block;width:100%;margin-top:40px;
+  font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  text-align:center;padding:18px;
+  border:1px solid var(--charcoal);background:transparent;color:var(--white);
+  cursor:none;transition:all .25s;
+}
+.p-btn:hover{background:var(--white);color:var(--ink);border-color:var(--white);}
+.p-card.hot .p-btn{background:var(--ink);color:var(--white);border-color:var(--ink);}
+.p-card.hot .p-btn:hover{background:var(--dark);border-color:var(--dark);color:var(--white);}
+
+/* BLOG */
+.blog-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-top:64px;}
+.b-card{background:var(--dark);cursor:none;transition:background .3s;border:1px solid var(--charcoal);}
+.b-card:hover{background:var(--charcoal);}
+.b-thumb{height:220px;position:relative;overflow:hidden;}
+.b-body{padding:36px 32px;}
+.b-tag{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);}
+.b-title{font-family:'Archivo Black',sans-serif;font-size:20px;color:var(--white);line-height:1.2;letter-spacing:-.01em;margin:12px 0 14px;}
+.b-exc{font-size:13px;color:var(--muted);font-weight:300;line-height:1.7;}
+.b-foot{display:flex;justify-content:space-between;margin-top:28px;padding-top:20px;border-top:1px solid var(--charcoal);font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--charcoal);}
+
+/* CONTACT */
+.contact-hero{
+  background:var(--ink);min-height:calc(100vh - 72px);
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:80px 56px 56px;position:relative;overflow:hidden;
+}
+.contact-title{
+  font-family:'Archivo Black',sans-serif;
+  font-size:clamp(72px,10vw,160px);
+  line-height:.9;letter-spacing:-.02em;color:var(--white);
+}
+.contact-title .out{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.18);}
+.contact-body{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:64px;}
+.c-details{}
+.c-item{display:flex;gap:20px;margin-bottom:32px;align-items:flex-start;}
+.c-ic{
+  width:42px;height:42px;border:1px solid var(--charcoal);
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;flex-shrink:0;
+}
+.c-lbl{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);margin-bottom:5px;}
+.c-val{font-size:14px;color:var(--silver);font-weight:300;}
+.f-group{margin-bottom:22px;}
+.f-lbl{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--mid);display:block;margin-bottom:10px;}
+.f-in{
+  width:100%;background:var(--dark);border:1px solid var(--charcoal);
+  padding:16px 20px;color:var(--white);font-family:'Archivo',sans-serif;
+  font-size:14px;font-weight:300;outline:none;border-radius:0;
+  transition:border-color .25s;
+}
+.f-in:focus{border-color:var(--silver);}
+.f-in::placeholder{color:var(--charcoal);}
+textarea.f-in{height:130px;resize:none;}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.sub-btn{
+  width:100%;font-family:'Archivo Black',sans-serif;
+  font-size:14px;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--black);background:var(--white);
+  border:none;padding:22px;cursor:none;
+  transition:background .2s,transform .15s;
+  margin-top:8px;
+}
+.sub-btn:hover{background:var(--ash);transform:scale(.99);}
+
+/* FOOTER */
+footer{
+  background:var(--black);border-top:1px solid var(--charcoal);
+  padding:40px 56px;display:flex;align-items:center;justify-content:space-between;
+}
+.f-logo{font-family:'Archivo Black',sans-serif;font-size:16px;letter-spacing:.15em;color:var(--charcoal);}
+.f-copy{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;color:var(--charcoal);text-transform:uppercase;}
+.f-nav{display:flex;gap:32px;}
+.f-nav a{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);text-decoration:none;transition:color .2s;cursor:none;}
+.f-nav a:hover{color:var(--white);}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(48px);transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-d1{transition-delay:.1s;}
+.reveal-d2{transition-delay:.2s;}
+.reveal-d3{transition-delay:.3s;}
+.reveal-d4{transition-delay:.4s;}
+
+/* MOBILE */
+@media(max-width:900px){
+  nav{padding:0 24px;}
+  .nav-menu{display:none;}
+  .section,.hero,.contact-hero{padding-left:24px;padding-right:24px;}
+  .work-grid{grid-template-columns:1fr;}
+  .work-item.big{grid-column:span 1;height:300px;}
+  .about-wrap{grid-template-columns:1fr;}
+  .about-left{border-right:none;border-bottom:1px solid var(--charcoal);}
+  .testi-row,.price-grid,.blog-grid{grid-template-columns:1fr;}
+  .contact-body{grid-template-columns:1fr;gap:48px;}
+  .f-row{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:16px;text-align:center;}
+  .number-band{flex-wrap:wrap;}
+  .nb-item{flex:1 1 50%;}
+}
+</style>
 </head>
-
 <body>
 
-<header>
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="ring"></div>
 
-<div class="container">
-
+<!-- NAV -->
 <nav>
-
-<div class="logo">
-Portfolio.
-</div>
-
-<ul id="menu">
-
-<li><a href="index.html" class="active">Home</a></li>
-<li><a href="about.html">About</a></li>
-<li><a href="services.html">Services</a></li>
-<li><a href="portfolio.html">Portfolio</a></li>
-<li><a href="pricing.html">Pricing</a></li>
-<li><a href="contact.html">Contact</a></li>
-
-</ul>
-
-<div class="menu-btn">
-<i class="fas fa-bars"></i>
-</div>
-
-<a href="contact.html" class="btn">
-Hire Me
-</a>
-
+  <a class="nav-logo" href="#" onclick="showPage('home');return false;">VOLT</a>
+  <ul class="nav-menu">
+    <li><a href="#" onclick="showPage('home');return false;">Home</a></li>
+    <li><a href="#" onclick="showPage('services');return false;">Services</a></li>
+    <li><a href="#" onclick="showPage('work');return false;">Work</a></li>
+    <li><a href="#" onclick="showPage('about');return false;">About</a></li>
+    <li><a href="#" onclick="showPage('testimonials');return false;">Clients</a></li>
+    <li><a href="#" onclick="showPage('pricing');return false;">Pricing</a></li>
+    <li><a href="#" onclick="showPage('blog');return false;">Blog</a></li>
+  </ul>
+  <button class="nav-pill" onclick="showPage('contact')">Start Project →</button>
 </nav>
 
-</div>
-
-</header>
-
-<!-- HERO -->
-
+<!-- ══════════════ HOME ══════════════ -->
+<div id="home" class="page active">
 <section class="hero">
-
-<div class="container hero-grid">
-
-<div class="hero-text">
-
-<h4>Hello, I'm</h4>
-
-<h1>
-Creative
-<span>Designer</span>
-</h1>
-
-<p>
-
-I create beautiful modern websites,
-branding and digital experiences
-that help businesses grow.
-
-</p>
-
-<div class="hero-buttons">
-
-<a href="portfolio.html" class="btn">
-View Work
-</a>
-
-<a href="contact.html" class="btn-outline">
-Contact Me
-</a>
-
-</div>
-
-</div>
-
-<div class="hero-image">
-
-<img src="images/profile.png" alt="Profile">
-
-</div>
-
-</div>
-
+  <div class="hero-noise"></div>
+  <div class="hero-lines"><span></span><span></span><span></span><span></span></div>
+  <div class="hero-tag">Creative Agency — New York — Est. 2014</div>
+  <h1 class="hero-h1">
+    WE MAKE<br/>
+    <span class="stroke shift">BRANDS</span><br/>
+    ELECTRIC
+  </h1>
+  <div class="hero-footer">
+    <p class="hero-desc">Strategy, identity, and digital craft for companies that want to own their category — not just compete in it.</p>
+    <div class="hero-cta-group">
+      <div class="hero-scroll">Scroll to explore</div>
+      <button class="nav-pill" onclick="showPage('work')">See Our Work →</button>
+    </div>
+  </div>
 </section>
 
-<!-- ABOUT -->
-
-<section class="about-preview">
-
-<div class="container">
-
-<div class="section-title">
-
-<h2>About Me</h2>
-
-<p>
-Passionate web designer &
-frontend developer creating
-modern responsive websites.
-</p>
-
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Brand Strategy</span><span class="marquee-item marquee-dot">●</span>
+    <span class="marquee-item">Visual Identity</span><span class="marquee-item marquee-dot">●</span>
+    <span class="marquee-item">Web Design</span><span class="marquee-item marquee-dot">●</span>
+    <span class="marquee-item">Digital Marketing</span><span class="marquee-item marquee-dot">●</span>
+    <span class="marquee-item">Motion & Film</span><span class="marquee-item marquee-dot">●</span>
+    <span class="marquee-item">Content Studio</span><span class="marquee-item marquee-dot">●</span>
+    <span class="marquee-item">Brand Strategy</span><span class="marquee-item marquee-dot">●</span>
+    <span class="marquee-item">Visual Identity</span><span class="marquee-item marquee-dot">●</span>
+    <span class="marquee-item">Web Design</span><span class="marquee-item marquee-dot">●</span>
+    <span class="marquee-item">Digital Marketing</span><span class="marquee-item marquee-dot">●</span>
+    <span class="marquee-item">Motion & Film</span><span class="marquee-item marquee-dot">●</span>
+    <span class="marquee-item">Content Studio</span><span class="marquee-item marquee-dot">●</span>
+  </div>
 </div>
 
-<a href="about.html" class="btn">
-Read More
-</a>
-
+<div class="number-band">
+  <div class="nb-item reveal"><div class="nb-num">240+</div><div class="nb-label">Projects Delivered</div></div>
+  <div class="nb-item reveal reveal-d1"><div class="nb-num">11</div><div class="nb-label">Years of Craft</div></div>
+  <div class="nb-item reveal reveal-d2"><div class="nb-num">98%</div><div class="nb-label">Client Retention</div></div>
+  <div class="nb-item reveal reveal-d3"><div class="nb-num">32</div><div class="nb-label">Industry Awards</div></div>
 </div>
 
+<!-- Work teaser -->
+<section class="section" style="padding-bottom:0;">
+  <div class="s-eye reveal">Selected Work</div>
+  <div class="s-h2 reveal reveal-d1">Recent Projects</div>
 </section>
-
-<!-- SERVICES -->
-
-<section class="services-preview">
-
-<div class="container">
-
-<div class="section-title">
-
-<h2>Services</h2>
-
+<div class="work-grid" style="padding:0 56px 120px;gap:3px;" id="home-work-grid">
+  <div class="work-item big reveal">
+    <div class="work-vis vis-a">
+      <svg width="100%" height="100%" viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs><radialGradient id="rg1" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#2a2a2a"/><stop offset="100%" stop-color="#0a0a0a"/></radialGradient></defs>
+        <rect width="100%" height="100%" fill="url(#rg1)"/>
+        <circle cx="450" cy="260" r="180" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+        <circle cx="450" cy="260" r="240" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+        <circle cx="450" cy="260" r="300" fill="none" stroke="rgba(255,255,255,.02)" stroke-width="1"/>
+        <text x="450" y="290" font-family="Arial Black" font-size="120" fill="rgba(255,255,255,.06)" text-anchor="middle" letter-spacing="-4">VERTEX</text>
+      </svg>
+    </div>
+    <div class="work-arrow">↗</div>
+    <div class="work-meta"><div class="work-cat">Brand Identity · 2025</div><div class="work-title">VERTEX CAPITAL GROUP</div></div>
+  </div>
+  <div class="work-item tall reveal reveal-d1">
+    <div class="work-vis vis-b">
+      <svg width="100%" height="100%" viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <rect width="100%" height="100%" fill="#121212"/>
+        <line x1="0" y1="0" x2="400" y2="480" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+        <line x1="400" y1="0" x2="0" y2="480" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+        <rect x="80" y="120" width="240" height="240" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+        <rect x="120" y="160" width="160" height="160" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="work-arrow">↗</div>
+    <div class="work-meta"><div class="work-cat">Web Design · 2025</div><div class="work-title">FORMA STUDIO</div></div>
+  </div>
+  <div class="work-item med reveal reveal-d2">
+    <div class="work-vis vis-c">
+      <svg width="100%" height="100%" viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <rect width="100%" height="100%" fill="#161616"/>
+        <polygon points="200,40 360,320 40,320" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+        <polygon points="200,80 320,300 80,300" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+        <polygon points="200,120 280,280 120,280" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="work-arrow">↗</div>
+    <div class="work-meta"><div class="work-cat">Campaign · 2024</div><div class="work-title">NOIR PARFUMS</div></div>
+  </div>
 </div>
-
-<div class="card-grid">
-
-<div class="card">
-
-<i class="fas fa-laptop-code"></i>
-
-<h3>Web Design</h3>
-
-<p>
-Responsive and modern websites.
-</p>
-
-</div>
-
-<div class="card">
-
-<i class="fas fa-palette"></i>
-
-<h3>UI / UX</h3>
-
-<p>
-Beautiful interfaces with
-great user experience.
-</p>
-
-</div>
-
-<div class="card">
-
-<i class="fas fa-mobile-alt"></i>
-
-<h3>App Design</h3>
-
-<p>
-Android & iOS mobile UI design.
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- PORTFOLIO -->
-
-<section class="portfolio-preview">
-
-<div class="container">
-
-<div class="section-title">
-
-<h2>Latest Projects</h2>
-
-</div>
-
-<div class="gallery">
-
-<div class="project">
-<img src="images/project1.jpg">
-</div>
-
-<div class="project">
-<img src="images/project2.jpg">
-</div>
-
-<div class="project">
-<img src="images/project3.jpg">
-</div>
-
-</div>
-
-<a href="portfolio.html" class="btn">
-View All
-</a>
-
-</div>
-
-</section>
-
-<!-- PRICING -->
-
-<section class="pricing-preview">
-
-<div class="container">
-
-<div class="section-title">
-
-<h2>Pricing</h2>
-
-</div>
-
-<div class="pricing-grid">
-
-<div class="price-card">
-
-<h3>Basic</h3>
-
-<h1>$99</h1>
-
-<p>Landing Page</p>
-
-</div>
-
-<div class="price-card active">
-
-<h3>Professional</h3>
-
-<h1>$299</h1>
-
-<p>Business Website</p>
-
-</div>
-
-<div class="price-card">
-
-<h3>Premium</h3>
-
-<h1>$699</h1>
-
-<p>Complete Brand</p>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- CONTACT -->
-
-<section class="contact-preview">
-
-<div class="container">
-
-<div class="section-title">
-
-<h2>Let's Work Together</h2>
-
-</div>
-
-<a href="contact.html" class="btn">
-
-Contact Me
-
-</a>
-
-</div>
-
-</section>
 
 <footer>
-
-<div class="container">
-
-<p>
-
-© 2026 Creative Portfolio.
-All Rights Reserved.
-
-</p>
-
+  <div class="f-logo">VOLT</div>
+  <div class="f-copy">© 2026 Volt Agency</div>
+  <nav class="f-nav">
+    <a href="#" onclick="showPage('services');return false;">Services</a>
+    <a href="#" onclick="showPage('work');return false;">Work</a>
+    <a href="#" onclick="showPage('contact');return false;">Contact</a>
+  </nav>
+</footer>
 </div>
 
-</footer>
+<!-- ══════════════ SERVICES ══════════════ -->
+<div id="services" class="page">
+<section class="section" style="background:var(--ink);padding-bottom:80px;">
+  <div class="s-eye reveal">What We Do</div>
+  <div class="s-h2 reveal reveal-d1">Six Disciplines.<br/>One Team.</div>
+</section>
+<section class="section" style="padding-top:0;">
+  <div class="srv-list">
+    <div class="srv-item reveal"><span class="srv-n">01</span><span class="srv-name">Brand Strategy</span><span class="srv-tag">Research · Positioning · Messaging →</span></div>
+    <div class="srv-item reveal reveal-d1"><span class="srv-n">02</span><span class="srv-name">Visual Identity</span><span class="srv-tag">Logo · System · Guidelines →</span></div>
+    <div class="srv-item reveal reveal-d2"><span class="srv-n">03</span><span class="srv-name">Web Design & Dev</span><span class="srv-tag">UX · UI · Engineering →</span></div>
+    <div class="srv-item reveal reveal-d3"><span class="srv-n">04</span><span class="srv-name">Digital Marketing</span><span class="srv-tag">SEO · Paid Media · Analytics →</span></div>
+    <div class="srv-item reveal"><span class="srv-n">05</span><span class="srv-name">Content Production</span><span class="srv-tag">Photo · Video · Copy →</span></div>
+    <div class="srv-item reveal reveal-d1"><span class="srv-n">06</span><span class="srv-name">Monthly Retainer</span><span class="srv-tag">Dedicated · Flexible · Ongoing →</span></div>
+  </div>
+</section>
+<section class="section" style="background:var(--white);padding:80px 56px;text-align:center;">
+  <div class="s-h2 dark reveal" style="font-size:clamp(36px,4vw,64px);">Have a project in mind?</div>
+  <p class="reveal reveal-d1" style="margin:20px auto 36px;max-width:400px;font-size:14px;color:var(--mid);font-weight:300;">We respond to every inquiry within 24 hours.</p>
+  <button class="reveal reveal-d2" onclick="showPage('contact')" style="font-family:'Archivo Black',sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--white);background:var(--ink);border:none;padding:18px 48px;cursor:none;transition:background .2s;" onmouseover="this.style.background='#333'" onmouseout="this.style.background='var(--ink)'">Get In Touch →</button>
+</section>
+<footer><div class="f-logo">VOLT</div><div class="f-copy">© 2026 Volt Agency</div><nav class="f-nav"><a href="#" onclick="showPage('home');return false;">Home</a><a href="#" onclick="showPage('work');return false;">Work</a><a href="#" onclick="showPage('contact');return false;">Contact</a></nav></footer>
+</div>
 
-<script src="js/script.js"></script>
+<!-- ══════════════ WORK ══════════════ -->
+<div id="work" class="page">
+<section class="section" style="background:var(--ink);padding-bottom:64px;">
+  <div class="s-eye reveal">Portfolio</div>
+  <div class="s-h2 reveal reveal-d1">Selected Work</div>
+</section>
+<div style="background:var(--black);padding:56px;">
+  <div style="display:flex;gap:3px;margin-bottom:48px;width:fit-content;border:1px solid var(--charcoal);">
+    <button class="filter-btn active" style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;padding:13px 22px;background:var(--white);color:var(--black);border:none;cursor:none;border-right:1px solid var(--charcoal);" onclick="setFilter(this)">All</button>
+    <button class="filter-btn" style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;padding:13px 22px;background:transparent;color:var(--mid);border:none;cursor:none;border-right:1px solid var(--charcoal);transition:all .2s;" onclick="setFilter(this)">Branding</button>
+    <button class="filter-btn" style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;padding:13px 22px;background:transparent;color:var(--mid);border:none;cursor:none;border-right:1px solid var(--charcoal);transition:all .2s;" onclick="setFilter(this)">Web</button>
+    <button class="filter-btn" style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;padding:13px 22px;background:transparent;color:var(--mid);border:none;cursor:none;transition:all .2s;" onclick="setFilter(this)">Campaign</button>
+  </div>
+  <div class="work-grid" style="padding:0;">
+    <div class="work-item big reveal"><div class="work-vis vis-a"><svg width="100%" height="100%" viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><rect width="100%" height="100%" fill="#111"/><circle cx="450" cy="260" r="200" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1.5"/><circle cx="450" cy="260" r="140" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="1"/><text x="450" y="295" font-family="Arial Black" font-size="130" fill="rgba(255,255,255,.05)" text-anchor="middle">VERTEX</text></svg></div><div class="work-arrow">↗</div><div class="work-meta"><div class="work-cat">Brand Identity · Strategy · 2025</div><div class="work-title">VERTEX CAPITAL GROUP</div></div></div>
+    <div class="work-item tall reveal reveal-d1"><div class="work-vis vis-b"><svg width="100%" height="100%" viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><rect width="100%" height="100%" fill="#131313"/><rect x="60" y="100" width="280" height="280" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/><rect x="100" y="140" width="200" height="200" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.05)" stroke-width="1"/></svg></div><div class="work-arrow">↗</div><div class="work-meta"><div class="work-cat">Web Design · 2025</div><div class="work-title">FORMA STUDIO</div></div></div>
+    <div class="work-item med reveal reveal-d2"><div class="work-vis vis-c"><svg width="100%" height="100%" viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><rect width="100%" height="100%" fill="#161616"/><polygon points="200,40 360,320 40,320" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/><polygon points="200,100 300,300 100,300" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.04)" stroke-width="1"/></svg></div><div class="work-arrow">↗</div><div class="work-meta"><div class="work-cat">Campaign · 2024</div><div class="work-title">NOIR PARFUMS</div></div></div>
+    <div class="work-item tall reveal"><div class="work-vis vis-d"><svg width="100%" height="100%" viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><rect width="100%" height="100%" fill="#141414"/><line x1="0" y1="0" x2="400" y2="480" stroke="rgba(255,255,255,.05)" stroke-width="1"/><line x1="400" y1="0" x2="0" y2="480" stroke="rgba(255,255,255,.05)" stroke-width="1"/><circle cx="200" cy="240" r="100" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/></svg></div><div class="work-arrow">↗</div><div class="work-meta"><div class="work-cat">Branding · Print · 2024</div><div class="work-title">OBSIDIAN HOTEL</div></div></div>
+    <div class="work-item med reveal reveal-d1"><div class="work-vis vis-e"><svg width="100%" height="100%" viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><rect width="100%" height="100%" fill="#181818"/><line x1="0" y1="60" x2="400" y2="60" stroke="rgba(255,255,255,.04)" stroke-width="1"/><line x1="0" y1="120" x2="400" y2="120" stroke="rgba(255,255,255,.04)" stroke-width="1"/><line x1="0" y1="180" x2="400" y2="180" stroke="rgba(255,255,255,.04)" stroke-width="1"/><line x1="0" y1="240" x2="400" y2="240" stroke="rgba(255,255,255,.04)" stroke-width="1"/><line x1="0" y1="300" x2="400" y2="300" stroke="rgba(255,255,255,.04)" stroke-width="1"/><rect x="40" y="40" width="60" height="280" fill="rgba(255,255,255,.04)"/><rect x="140" y="100" width="60" height="220" fill="rgba(255,255,255,.06)"/><rect x="240" y="70" width="60" height="250" fill="rgba(255,255,255,.05)"/><rect x="340" y="140" width="60" height="180" fill="rgba(255,255,255,.04)"/></svg></div><div class="work-arrow">↗</div><div class="work-meta"><div class="work-cat">Digital · Analytics · 2024</div><div class="work-title">ARC FINTECH</div></div></div>
+  </div>
+</div>
+<footer><div class="f-logo">VOLT</div><div class="f-copy">© 2026 Volt Agency</div><nav class="f-nav"><a href="#" onclick="showPage('home');return false;">Home</a><a href="#" onclick="showPage('services');return false;">Services</a><a href="#" onclick="showPage('contact');return false;">Contact</a></nav></footer>
+</div>
 
+<!-- ══════════════ ABOUT ══════════════ -->
+<div id="about" class="page">
+<section class="section" style="background:var(--ink);padding-bottom:0;">
+  <div class="s-eye reveal">Our Story</div>
+  <div class="s-h2 reveal reveal-d1">About Volt</div>
+</section>
+<section class="section" style="padding-top:80px;">
+  <div class="about-wrap">
+    <div class="about-left">
+      <div class="about-big reveal">BUILT<br/>ON<br/><span class="ghost">BOLD</span></div>
+      <p class="about-p reveal">Founded in 2014, <strong>Volt</strong> began as a two-person branding consultancy with one conviction: the most powerful brands are built on clear thinking first, beautiful execution second.</p>
+      <p class="about-p reveal reveal-d1">Over eleven years, we've grown into a 28-person integrated agency working across four continents. Our clients stay — our average relationship is 4.2 years.</p>
+      <p class="about-p reveal reveal-d2">We don't do templates. Every engagement starts from scratch with genuine curiosity about your market, your audience, and what winning actually looks like.</p>
+    </div>
+    <div class="about-right">
+      <div class="val-row reveal"><div class="val-num">01</div><div class="val-body"><div class="val-name">Precision Over Volume</div><div class="val-desc">Fewer clients, deeper work. No account managers stretched thin across 30 projects.</div></div></div>
+      <div class="val-row reveal reveal-d1"><div class="val-num">02</div><div class="val-body"><div class="val-name">Radical Honesty</div><div class="val-desc">We'll tell you when an idea won't work. That candor is what separates us from yes-men.</div></div></div>
+      <div class="val-row reveal reveal-d2"><div class="val-num">03</div><div class="val-body"><div class="val-name">Craft Without Shortcuts</div><div class="val-desc">The spacing, the word choice, the frame rate — every pixel and sentence is intentional.</div></div></div>
+      <div class="val-row reveal reveal-d3"><div class="val-num">04</div><div class="val-body"><div class="val-name">Results, Not Decks</div><div class="val-desc">We measure success by business outcomes, not deliverable count or award nominations.</div></div></div>
+      <div class="team-grid" style="margin-top:40px;">
+        <div class="team-card reveal"><div class="t-initial">JH</div><div class="t-name">James Harlow</div><div class="t-role">Founder & Creative Director</div></div>
+        <div class="team-card reveal reveal-d1"><div class="t-initial">SM</div><div class="t-name">Sara Metz</div><div class="t-role">Strategy Director</div></div>
+        <div class="team-card reveal reveal-d2"><div class="t-initial">RK</div><div class="t-name">Ryo Kato</div><div class="t-role">Head of Technology</div></div>
+        <div class="team-card reveal reveal-d3"><div class="t-initial">AL</div><div class="t-name">Amara Levy</div><div class="t-role">Lead Designer</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer><div class="f-logo">VOLT</div><div class="f-copy">© 2026 Volt Agency</div><nav class="f-nav"><a href="#" onclick="showPage('home');return false;">Home</a><a href="#" onclick="showPage('services');return false;">Services</a><a href="#" onclick="showPage('contact');return false;">Contact</a></nav></footer>
+</div>
+
+<!-- ══════════════ TESTIMONIALS ══════════════ -->
+<div id="testimonials" class="page">
+<section class="section" style="background:var(--ink);padding-bottom:64px;">
+  <div class="s-eye reveal">Client Stories</div>
+  <div class="s-h2 reveal reveal-d1">What They Say</div>
+</section>
+<section class="section testi-section">
+  <div class="testi-row">
+    <div class="t-card reveal"><div class="t-q">"</div><p class="t-text">Volt didn't just redesign our brand — they reframed how we think about our entire market. The strategic clarity they brought changed everything downstream.</p><div class="t-sep"></div><div class="t-name">Claire Okonkwo</div><div class="t-co">CEO, Vertex Capital</div></div>
+    <div class="t-card reveal reveal-d1"><div class="t-q">"</div><p class="t-text">They push back when something isn't right. That honesty is rare — and exactly what we needed after two failed rebrand attempts with other agencies.</p><div class="t-sep"></div><div class="t-name">Marcus Chen</div><div class="t-co">Founder, Arc Fintech</div></div>
+    <div class="t-card reveal reveal-d2"><div class="t-q">"</div><p class="t-text">Our website conversion rate went from 1.8% to 4.6% after the redesign. Beautiful work that actually performs — that combination is rarer than it should be.</p><div class="t-sep"></div><div class="t-name">Nadia Ferreira</div><div class="t-co">CMO, Forma Studio</div></div>
+    <div class="t-card reveal"><div class="t-q">"</div><p class="t-text">We've worked with Volt for four years. Every time we face a new challenge, they bring thinking we couldn't have arrived at ourselves. That's irreplaceable.</p><div class="t-sep"></div><div class="t-name">Thomas Wald</div><div class="t-co">MD, Obsidian Hotel Group</div></div>
+    <div class="t-card reveal reveal-d1"><div class="t-q">"</div><p class="t-text">From the first call, they treated our project with full seriousness. Every deadline met. Every deliverable better than expected. Zero surprises.</p><div class="t-sep"></div><div class="t-name">Priya Sharma</div><div class="t-co">Head of Brand, Noir Parfums</div></div>
+    <div class="t-card reveal reveal-d2"><div class="t-q">"</div><p class="t-text">The only agency I've worked with that genuinely bridges design and business strategy. That synthesis is their real competitive advantage.</p><div class="t-sep"></div><div class="t-name">Kevin Abara</div><div class="t-co">COO, Kastle Ventures</div></div>
+  </div>
+  <div class="logo-row reveal">
+    <div class="l-item">VERTEX</div>
+    <div class="l-item">FORMA</div>
+    <div class="l-item">OBSIDIAN</div>
+    <div class="l-item">ARC</div>
+    <div class="l-item">KASTLE</div>
+    <div class="l-item">NOIR</div>
+  </div>
+</section>
+<footer><div class="f-logo">VOLT</div><div class="f-copy">© 2026 Volt Agency</div><nav class="f-nav"><a href="#" onclick="showPage('home');return false;">Home</a><a href="#" onclick="showPage('services');return false;">Services</a><a href="#" onclick="showPage('contact');return false;">Contact</a></nav></footer>
+</div>
+
+<!-- ══════════════ PRICING ══════════════ -->
+<div id="pricing" class="page">
+<section class="section" style="background:var(--ink);padding-bottom:64px;">
+  <div class="s-eye reveal">Investment</div>
+  <div class="s-h2 reveal reveal-d1">Clear Pricing.<br/>No Surprises.</div>
+</section>
+<section class="section" style="padding-top:80px;">
+  <div class="price-grid">
+    <div class="p-card reveal">
+      <div class="p-tier">Starter</div>
+      <div class="p-price">$4,800</div>
+      <div class="p-period">One-time project fee</div>
+      <div class="p-div"></div>
+      <div class="p-feat"><div class="p-ck"></div>Brand audit & positioning</div>
+      <div class="p-feat"><div class="p-ck"></div>Logo design — 3 concepts</div>
+      <div class="p-feat"><div class="p-ck"></div>Color & typography system</div>
+      <div class="p-feat"><div class="p-ck"></div>Brand guidelines PDF</div>
+      <div class="p-feat"><div class="p-ck"></div>2 revision rounds</div>
+      <div class="p-feat"><div class="p-ck"></div>4-week delivery</div>
+      <button class="p-btn">Get Started</button>
+    </div>
+    <div class="p-card hot reveal reveal-d1">
+      <div class="p-hot-badge">Most Popular</div>
+      <div class="p-tier">Growth</div>
+      <div class="p-price">$12,500</div>
+      <div class="p-period">One-time project fee</div>
+      <div class="p-div"></div>
+      <div class="p-feat"><div class="p-ck"></div>Everything in Starter</div>
+      <div class="p-feat"><div class="p-ck"></div>5-page website design & dev</div>
+      <div class="p-feat"><div class="p-ck"></div>Copywriting & SEO setup</div>
+      <div class="p-feat"><div class="p-ck"></div>Social media templates</div>
+      <div class="p-feat"><div class="p-ck"></div>Unlimited revisions</div>
+      <div class="p-feat"><div class="p-ck"></div>8-week delivery</div>
+      <button class="p-btn">Get Started</button>
+    </div>
+    <div class="p-card reveal reveal-d2">
+      <div class="p-tier">Enterprise</div>
+      <div class="p-price">Custom</div>
+      <div class="p-period">Scoped to your project</div>
+      <div class="p-div"></div>
+      <div class="p-feat"><div class="p-ck"></div>Full brand overhaul</div>
+      <div class="p-feat"><div class="p-ck"></div>Custom web application</div>
+      <div class="p-feat"><div class="p-ck"></div>Campaign strategy & production</div>
+      <div class="p-feat"><div class="p-ck"></div>Dedicated project team</div>
+      <div class="p-feat"><div class="p-ck"></div>Monthly retainer option</div>
+      <div class="p-feat"><div class="p-ck"></div>Ongoing support SLA</div>
+      <button class="p-btn" onclick="showPage('contact')">Request Quote</button>
+    </div>
+  </div>
+</section>
+<footer><div class="f-logo">VOLT</div><div class="f-copy">© 2026 Volt Agency</div><nav class="f-nav"><a href="#" onclick="showPage('home');return false;">Home</a><a href="#" onclick="showPage('services');return false;">Services</a><a href="#" onclick="showPage('contact');return false;">Contact</a></nav></footer>
+</div>
+
+<!-- ══════════════ BLOG ══════════════ -->
+<div id="blog" class="page">
+<section class="section" style="background:var(--ink);padding-bottom:64px;">
+  <div class="s-eye reveal">Thinking</div>
+  <div class="s-h2 reveal reveal-d1">From the Studio</div>
+</section>
+<section class="section" style="padding-top:80px;">
+  <div class="blog-grid">
+    <div class="b-card reveal">
+      <div class="b-thumb" style="background:#131313;">
+        <svg width="100%" height="100%" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><rect width="100%" height="100%" fill="#131313"/><circle cx="200" cy="110" r="80" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1.5"/><circle cx="200" cy="110" r="50" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/></svg>
+      </div>
+      <div class="b-body">
+        <div class="b-tag">Brand Strategy</div>
+        <div class="b-title">Why Most Rebrands Fail Before They Start</div>
+        <p class="b-exc">The brief is almost always wrong. Before any design begins, there's a more important problem to solve — and most agencies skip straight past it.</p>
+        <div class="b-foot"><span>June 2026</span><span>8 min read</span></div>
+      </div>
+    </div>
+    <div class="b-card reveal reveal-d1">
+      <div class="b-thumb" style="background:#161616;">
+        <svg width="100%" height="100%" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><rect width="100%" height="100%" fill="#161616"/><line x1="0" y1="55" x2="400" y2="55" stroke="rgba(255,255,255,.05)" stroke-width="1"/><line x1="0" y1="110" x2="400" y2="110" stroke="rgba(255,255,255,.05)" stroke-width="1"/><line x1="0" y1="165" x2="400" y2="165" stroke="rgba(255,255,255,.05)" stroke-width="1"/><text x="200" y="130" font-family="Arial Black" font-size="72" fill="rgba(255,255,255,.04)" text-anchor="middle">Aa</text></svg>
+      </div>
+      <div class="b-body">
+        <div class="b-tag">Design</div>
+        <div class="b-title">The Typography Mistakes We See on Every Brief</div>
+        <p class="b-exc">Type carries more weight than most marketers realize. Here's how to use it to build trust — not quietly undermine it.</p>
+        <div class="b-foot"><span>May 2026</span><span>6 min read</span></div>
+      </div>
+    </div>
+    <div class="b-card reveal reveal-d2">
+      <div class="b-thumb" style="background:#1a1a1a;">
+        <svg width="100%" height="100%" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><rect width="100%" height="100%" fill="#1a1a1a"/><rect x="40" y="40" width="80" height="140" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.06)" stroke-width="1"/><rect x="160" y="70" width="80" height="110" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.06)" stroke-width="1"/><rect x="280" y="50" width="80" height="130" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.06)" stroke-width="1"/></svg>
+      </div>
+      <div class="b-body">
+        <div class="b-tag">Process</div>
+        <div class="b-title">How We Structure a Discovery Sprint in 5 Days</div>
+        <p class="b-exc">A repeatable framework for turning ambiguity into clarity — refined across 200+ client engagements since 2018.</p>
+        <div class="b-foot"><span>April 2026</span><span>11 min read</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer><div class="f-logo">VOLT</div><div class="f-copy">© 2026 Volt Agency</div><nav class="f-nav"><a href="#" onclick="showPage('home');return false;">Home</a><a href="#" onclick="showPage('services');return false;">Services</a><a href="#" onclick="showPage('contact');return false;">Contact</a></nav></footer>
+</div>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<div id="contact" class="page">
+<section class="contact-hero">
+  <div class="contact-title reveal">
+    LET'S<br/>
+    BUILD<br/>
+    <span class="out">SOMETHING</span>
+  </div>
+  <div class="contact-body">
+    <div class="c-details reveal">
+      <div class="c-item"><div class="c-ic">✉</div><div><div class="c-lbl">Email</div><div class="c-val">hello@voltagency.com</div></div></div>
+      <div class="c-item"><div class="c-ic">☎</div><div><div class="c-lbl">Phone</div><div class="c-val">+1 (212) 555-0174</div></div></div>
+      <div class="c-item"><div class="c-ic">◎</div><div><div class="c-lbl">Studio</div><div class="c-val">140 W 26th St, New York, NY 10001</div></div></div>
+      <div style="margin-top:40px;padding-top:32px;border-top:1px solid var(--charcoal);">
+        <div style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);margin-bottom:16px;">Follow Along</div>
+        <div style="display:flex;gap:20px;">
+          <span style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.12em;color:var(--charcoal);cursor:none;transition:color .2s;" onmouseover="this.style.color='#aaa'" onmouseout="this.style.color='var(--charcoal)'">INSTAGRAM</span>
+          <span style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.12em;color:var(--charcoal);cursor:none;transition:color .2s;" onmouseover="this.style.color='#aaa'" onmouseout="this.style.color='var(--charcoal)'">LINKEDIN</span>
+          <span style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.12em;color:var(--charcoal);cursor:none;transition:color .2s;" onmouseover="this.style.color='#aaa'" onmouseout="this.style.color='var(--charcoal)'">DRIBBBLE</span>
+        </div>
+      </div>
+    </div>
+    <div class="reveal reveal-d2">
+      <div class="f-row">
+        <div class="f-group"><label class="f-lbl">First Name</label><input class="f-in" type="text" placeholder="James"/></div>
+        <div class="f-group"><label class="f-lbl">Last Name</label><input class="f-in" type="text" placeholder="Harlow"/></div>
+      </div>
+      <div class="f-group"><label class="f-lbl">Email</label><input class="f-in" type="email" placeholder="you@company.com"/></div>
+      <div class="f-group"><label class="f-lbl">Company</label><input class="f-in" type="text" placeholder="Your Company"/></div>
+      <div class="f-group">
+        <label class="f-lbl">Service</label>
+        <select class="f-in" style="appearance:none;cursor:none;">
+          <option style="background:#1a1a1a;">Select a service...</option>
+          <option style="background:#1a1a1a;">Brand Strategy</option>
+          <option style="background:#1a1a1a;">Visual Identity</option>
+          <option style="background:#1a1a1a;">Web Design & Dev</option>
+          <option style="background:#1a1a1a;">Digital Marketing</option>
+          <option style="background:#1a1a1a;">Monthly Retainer</option>
+        </select>
+      </div>
+      <div class="f-group"><label class="f-lbl">Project Details</label><textarea class="f-in" placeholder="Tell us about your goals, timeline, and budget..."></textarea></div>
+      <button class="sub-btn">Send Message →</button>
+    </div>
+  </div>
+</section>
+<footer><div class="f-logo">VOLT</div><div class="f-copy">© 2026 Volt Agency</div><nav class="f-nav"><a href="#" onclick="showPage('home');return false;">Home</a><a href="#" onclick="showPage('services');return false;">Services</a><a href="#" onclick="showPage('work');return false;">Work</a></nav></footer>
+</div>
+
+<script>
+// Custom cursor
+const cur=document.getElementById('cur'),ring=document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);})();
+document.querySelectorAll('button,a,[class*="item"],[class*="card"]').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.classList.add('big');ring.classList.add('big');});
+  el.addEventListener('mouseleave',()=>{cur.classList.remove('big');ring.classList.remove('big');});
+});
+
+// Page navigation
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(checkReveal,100);
+}
+
+// Scroll reveal
+function checkReveal(){
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el=>{
+    const r=el.getBoundingClientRect();
+    if(r.top<window.innerHeight-80)el.classList.add('visible');
+  });
+}
+window.addEventListener('scroll',checkReveal);
+setTimeout(checkReveal,200);
+
+// Filter buttons
+function setFilter(btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>{
+    b.style.background='transparent';b.style.color='var(--mid)';
+  });
+  btn.style.background='var(--white)';btn.style.color='var(--black)';
+}
+</script>
 </body>
-
 </html>
