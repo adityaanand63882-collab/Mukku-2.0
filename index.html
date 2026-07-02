@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Creative Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#0d0d0d;
+color:white;
+}
+
+a{
+text-decoration:none;
+color:white;
+}
+
+img{
+max-width:100%;
+display:block;
+}
+
+.container{
+width:90%;
+max-width:1300px;
+margin:auto;
+}
+
+nav{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px 0;
+
+}
+
+.logo{
+
+font-size:30px;
+font-weight:700;
+color:#ff6b00;
+
+}
+
+nav ul{
+
+display:flex;
+gap:40px;
+list-style:none;
+
+}
+
+.btn{
+
+background:#ff6b00;
+padding:13px 28px;
+border-radius:30px;
+font-weight:600;
+transition:.3s;
+
+}
+
+.btn:hover{
+
+background:white;
+color:#000;
+
+}
+
+.hero{
+
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+gap:50px;
+min-height:90vh;
+
+}
+
+.hero h3{
+
+color:#ff6b00;
+margin-bottom:15px;
+
+}
+
+.hero h1{
+
+font-size:75px;
+line-height:1.1;
+
+}
+
+.hero p{
+
+margin:25px 0;
+color:#bdbdbd;
+line-height:1.8;
+
+}
+
+.hero img{
+
+border-radius:35px;
+box-shadow:0 20px 60px rgba(255,106,0,.3);
+
+}
+
+.section{
+
+padding:100px 0;
+
+}
+
+.title{
+
+font-size:45px;
+margin-bottom:50px;
+
+}
+
+.cards{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+
+}
+
+.card{
+
+background:#171717;
+padding:30px;
+border-radius:20px;
+transition:.4s;
+border:1px solid rgba(255,255,255,.08);
+
+}
+
+.card:hover{
+
+transform:translateY(-10px);
+border-color:#ff6b00;
+
+}
+
+.card h2{
+
+margin-bottom:15px;
+
+}
+
+.orange{
+
+color:#ff6b00;
+
+}
+
+.portfolio{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+
+}
+
+.project{
+
+overflow:hidden;
+border-radius:25px;
+
+}
+
+.project img{
+
+transition:.5s;
+
+}
+
+.project:hover img{
+
+transform:scale(1.08);
+
+}
+
+.price{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+
+}
+
+.plan{
+
+background:#171717;
+padding:40px;
+border-radius:25px;
+text-align:center;
+
+}
+
+.plan:nth-child(2){
+
+background:#ff6b00;
+
+}
+
+.plan h2{
+
+font-size:55px;
+
+}
+
+.contact{
+
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+
+}
+
+input,textarea{
+
+width:100%;
+padding:18px;
+background:#171717;
+border:none;
+color:white;
+margin-bottom:20px;
+border-radius:12px;
+
+}
+
+button{
+
+padding:16px 40px;
+background:#ff6b00;
+border:none;
+color:white;
+border-radius:30px;
+cursor:pointer;
+
+}
+
+footer{
+
+text-align:center;
+padding:40px;
+color:#999;
+
+}
+
+@media(max-width:900px){
+
+.hero,.contact{
+
+grid-template-columns:1fr;
+
+}
+
+.hero h1{
+
+font-size:50px;
+
+}
+
+nav ul{
+
+display:none;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<nav>
+
+<div class="logo">Portfolio.</div>
+
+<ul>
+
+<li><a href="#">Home</a></li>
+<li><a href="#">About</a></li>
+<li><a href="#">Services</a></li>
+<li><a href="#">Portfolio</a></li>
+<li><a href="#">Pricing</a></li>
+<li><a href="#">Contact</a></li>
+
+</ul>
+
+<a class="btn">Hire Me</a>
+
+</nav>
+
+<section class="hero">
+
+<div>
+
+<h3>Hello I'm</h3>
+
+<h1>Creative <span class="orange">Designer</span></h1>
+
+<p>I create modern digital experiences with beautiful interfaces and meaningful interactions.</p>
+
+<a class="btn">View Portfolio</a>
+
+</div>
+
+<img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=900">
+
+</section>
+
+</div>
+
+<section class="section">
+
+<div class="container">
+
+<h1 class="title">Services</h1>
+
+<div class="cards">
+
+<div class="card">
+
+<h2>UI/UX Design</h2>
+
+<p>Modern interface design with premium user experience.</p>
+
+</div>
+
+<div class="card">
+
+<h2>Brand Identity</h2>
+
+<p>Complete branding and logo systems.</p>
+
+</div>
+
+<div class="card">
+
+<h2>Web Design</h2>
+
+<p>Responsive websites with modern layouts.</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="container">
+
+<h1 class="title">Portfolio</h1>
+
+<div class="portfolio">
+
+<div class="project">
+
+<img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=700">
+
+</div>
+
+<div class="project">
+
+<img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=700">
+
+</div>
+
+<div class="project">
+
+<img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=700">
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="container">
+
+<h1 class="title">Pricing</h1>
+
+<div class="price">
+
+<div class="plan">
+
+<h3>Starter</h3>
+
+<h2>$199</h2>
+
+<p>Landing Page</p>
+
+</div>
+
+<div class="plan">
+
+<h3>Professional</h3>
+
+<h2>$499</h2>
+
+<p>Business Website</p>
+
+</div>
+
+<div class="plan">
+
+<h3>Enterprise</h3>
+
+<h2>$999</h2>
+
+<p>Complete Brand</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="container">
+
+<h1 class="title">Contact</h1>
+
+<div class="contact">
+
+<div>
+
+<input placeholder="Your Name">
+
+<input placeholder="Email">
+
+<textarea rows="6" placeholder="Message"></textarea>
+
+<button>Send Message</button>
+
+</div>
+
+<div>
+
+<h2>Let's Build Something Amazing.</h2>
+
+<p style="margin-top:20px;color:#aaa;line-height:1.8;">
+Available for freelance work, startups and business collaborations worldwide.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Creative Portfolio. All Rights Reserved.
+
+</footer>
+
+<script>
+
+const cards=document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+
+card.addEventListener("mouseenter",()=>{
+
+card.style.boxShadow="0 20px 40px rgba(255,107,0,.3)";
+
+});
+
+card.addEventListener("mouseleave",()=>{
+
+card.style.boxShadow="none";
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
